@@ -1,0 +1,32 @@
+name: diff-risk
+description: Score a pull request for review risk and show the reasons
+author: Mir Mueez Akhtar
+branding:
+  icon: activity
+  color: orange
+
+inputs:
+  fail-above:
+    description: Fail the job when the score is above this number
+    default: "100"
+
+outputs:
+  score:
+    description: Risk score from 0 to 100
+    value: ${{ steps.score.outputs.score }}
+
+runs:
+  using: composite
+  steps:
+    - id: score
+      shell: bash
+      env:
+        ACTION_DIR: ${{ github.action_path }}
+        BASE: ${{ github.event.pull_request.base.sha }}
+        HEAD: ${{ github.event.pull_request.head.sha }}
+        LIMIT: ${{ inputs.fail-above }}
+      run: |
+        export PYTHONPATH="$ACTION_DIR/src"
+        python3 -m diff_risk "$BASE" "$HEAD" -f markdown | tee -a "$GITHUB_STEP_SUMMARY" diff-risk.md
+        python3 -m diff_risk "$BASE" "$HEAD" -f json | python3 -c 'import json,sys; print("score=%d" % json.load(sys.stdin)["score"])' >> "$GITHUB_OUTPUT"
+        python3 -m diff_risk "$BASE" "$HEAD" --fail-above "$LIMIT" > /dev/null
