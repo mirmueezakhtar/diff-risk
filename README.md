@@ -86,7 +86,7 @@ Each reason has points. They are combined like independent probabilities: `100 *
 
 0-24 is low, 25-49 medium, 50-74 high, 75+ critical.
 
-The points come from my own judgement, not from a study of past incidents. Change them in `score.py` if your project has different priorities.
+The points are set by hand, not taken from a study of past incidents. Change them in `score.py` if your project has different priorities.
 
 ## Limitations
 
