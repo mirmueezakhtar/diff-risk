@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diff-risk"
+version = "1.0.0"
+description = "Scores a git diff for review risk and explains why"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Mir Mueez Akhtar" }]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["code-review", "git", "ci", "pull-request"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+diff-risk = "diff_risk.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mirmueezakhtar/diff-risk"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"*" = ["*.json", "*.txt", "*.tsv", "*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
