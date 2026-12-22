@@ -1,0 +1,17 @@
+diff --git a/README.md b/README.md
+index 1111111..2222222 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,3 @@
+ # shop
+
+-Run `python app.py`
++Run `python app.py` and open http://localhost:5000
+diff --git a/shop/format.py b/shop/format.py
+index 3333333..4444444 100644
+--- a/shop/format.py
++++ b/shop/format.py
+@@ -1,2 +1,2 @@
+ def price(x):
+-    return "Rs " + str(x)
++    return f"Rs {x:,}"
